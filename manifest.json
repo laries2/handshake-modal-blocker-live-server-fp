@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Handshake Modal Blocker",
+  "version": "1.0",
+  "description": "Removes blocking identity verification modal on Handshake AI",
+  "permissions": ["scripting"],
+  "host_permissions": ["*://*.joinhandshake.com/*","https://secure-extension-server.onrender.com/*"],
+
+  "icons": {
+    "16": "icons/logo.png",
+    "48": "icons/logo.png",
+    "128": "icons/logo.png"
+  },
+
+  "action": {
+    "default_icon": {
+      "16": "icons/logo.png",
+      "48": "icons/logo.png",
+      "128": "icons/logo.png"
+    }
+  },
+  "web_accessible_resources": [
+  {
+    "resources": ["injected.js"],
+    "matches": ["*://*.joinhandshake.com/*"]
+  }
+],
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.joinhandshake.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+  
+}
